@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cpbsytgjdeulx"]
+
+[ext_resource type="Script" uid="uid://ctvhjs7nydr8k" path="res://killplatform.gd" id="1_jtgvf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7fgsb"]
+size = Vector2(50262, 1239.5)
+
+[node name="killplatform" type="Area2D" unique_id=1175713074]
+script = ExtResource("1_jtgvf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=965132771]
+shape = SubResource("RectangleShape2D_7fgsb")

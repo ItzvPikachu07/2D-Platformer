@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c01ta58wxkjp0"]
+
+[ext_resource type="Script" uid="uid://c780ue42j4vh2" path="res://enemy.gd" id="1_8t0lt"]
+[ext_resource type="Texture2D" uid="uid://hkotds8h5ha5" path="res://src/levels/16x16 Pixel Cave/16x16 Pixel Cave/Separated/BatNoShadow.png" id="2_bac4f"]
+
+[sub_resource type="Animation" id="Animation_8t0lt"]
+resource_name = "enemy move"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bac4f"]
+_data = {
+&"enemy move": SubResource("Animation_8t0lt")
+}
+
+[node name="enemy" type="Area2D" unique_id=245163085]
+position = Vector2(404, 63)
+script = ExtResource("1_8t0lt")
+
+[node name="BatNoShadow" type="Sprite2D" parent="." unique_id=561869013]
+position = Vector2(1.015, -0.995)
+scale = Vector2(4, 4)
+texture = ExtResource("2_bac4f")
+hframes = 9
+vframes = 4
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1680181262]
+polygon = PackedVector2Array(-11, 11, -11, 7, -19, 7, -19, 3, -23, 3, -23, -1, -27, -1, -27, -5, -31, -5, -31, -17, -27, -17, -27, -21, -23, -21, -23, -17, -19, -17, -19, -9, -15, -9, -15, -5, -7, -5, -7, -9, 9, -9, 9, -5, 17, -5, 17.000004, -9.09382, 17, -13, 21, -13, 21, -17, 25, -17, 25, -21, 29, -21, 29, -17, 33, -17, 33, -9, 29, -9, 29, -1, 25, -1, 25, 3, 21, 3, 21, 7, 13, 7, 13, 11, 9, 11, 9, 15, -7, 15, -7, 11)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1555272379]
+libraries/ = SubResource("AnimationLibrary_bac4f")

@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://fpnqy3bs0kog"]
+
+[ext_resource type="PackedScene" uid="uid://cpbsytgjdeulx" path="res://src/killthingy/killplatform.tscn" id="1_ddbfl"]
+[ext_resource type="PackedScene" uid="uid://ducp7rsjpf40n" path="res://src/player/player.tscn" id="2_nnbti"]
+[ext_resource type="PackedScene" uid="uid://c01ta58wxkjp0" path="res://src/killthingy/enemy.tscn" id="3_ml2o2"]
+[ext_resource type="PackedScene" uid="uid://d35solijobok4" path="res://src/idk/canvas_layer.tscn" id="4_2jbrd"]
+[ext_resource type="Script" uid="uid://btkuhnoepkltk" path="res://src/idk/canvas_layer.gd" id="5_hs3jm"]
+[ext_resource type="Script" uid="uid://cg8anog0b6gkc" path="res://src/levels/Button.gd" id="6_1kkqt"]
+[ext_resource type="PackedScene" uid="uid://bfpwjbdet6ykx" path="res://src/idk/area_2d.tscn" id="7_l8eot"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6fe78"]
+size = Vector3(192, 48, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6fe78"]
+size = Vector2(192, 48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cxdpd"]
+size = Vector3(48, 192, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cxdpd"]
+size = Vector2(48, 192)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2srqq"]
+font_size = 50
+
+[node name="Node2D" type="Node2D" unique_id=388748506]
+
+[node name="killplatform" parent="." unique_id=1175713074 instance=ExtResource("1_ddbfl")]
+position = Vector2(479, 1410)
+
+[node name="TestLevel2" type="Node2D" parent="." unique_id=692816138]
+metadata/_edit_lock_ = true
+
+[node name="Floor1" type="StaticBody2D" parent="TestLevel2" unique_id=1714886386]
+position = Vector2(191, 667)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="TestLevel2/Floor1" unique_id=1141645895]
+self_modulate = Color(0, 0, 0, 1)
+mesh = SubResource("BoxMesh_6fe78")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestLevel2/Floor1" unique_id=1911833077]
+shape = SubResource("RectangleShape2D_6fe78")
+
+[node name="Floor2" type="StaticBody2D" parent="TestLevel2" unique_id=965697121]
+position = Vector2(539, 576)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="TestLevel2/Floor2" unique_id=1253268683]
+self_modulate = Color(0, 0, 0, 1)
+mesh = SubResource("BoxMesh_6fe78")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestLevel2/Floor2" unique_id=1241959333]
+shape = SubResource("RectangleShape2D_6fe78")
+
+[node name="Floor4" type="StaticBody2D" parent="TestLevel2" unique_id=1716011883]
+position = Vector2(1409, -13)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="TestLevel2/Floor4" unique_id=817547341]
+self_modulate = Color(0, 0, 0, 1)
+mesh = SubResource("BoxMesh_6fe78")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestLevel2/Floor4" unique_id=813689696]
+shape = SubResource("RectangleShape2D_6fe78")
+
+[node name="Floor3" type="StaticBody2D" parent="TestLevel2" unique_id=1416884638]
+position = Vector2(856, 255)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="TestLevel2/Floor3" unique_id=1855174295]
+self_modulate = Color(0, 0, 0, 1)
+mesh = SubResource("BoxMesh_6fe78")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestLevel2/Floor3" unique_id=1398887530]
+shape = SubResource("RectangleShape2D_6fe78")
+
+[node name="Wall1" type="StaticBody2D" parent="TestLevel2" unique_id=1067958686]
+position = Vector2(784, 402)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="TestLevel2/Wall1" unique_id=310122057]
+self_modulate = Color(0, 0, 0, 1)
+mesh = SubResource("BoxMesh_cxdpd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestLevel2/Wall1" unique_id=1379699262]
+shape = SubResource("RectangleShape2D_cxdpd")
+
+[node name="Wall2" type="StaticBody2D" parent="TestLevel2" unique_id=1348176657]
+position = Vector2(1117, 124)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="TestLevel2/Wall2" unique_id=803784044]
+self_modulate = Color(0, 0, 0, 1)
+mesh = SubResource("BoxMesh_cxdpd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestLevel2/Wall2" unique_id=1742657110]
+shape = SubResource("RectangleShape2D_cxdpd")
+
+[node name="Player" parent="TestLevel2" unique_id=1956213071 groups=["player"] instance=ExtResource("2_nnbti")]
+z_index = 1
+position = Vector2(189, 633)
+
+[node name="Camera2D" type="Camera2D" parent="TestLevel2/Player" unique_id=1413007921]
+
+[node name="killplatform" parent="TestLevel2" unique_id=1382489108 instance=ExtResource("1_ddbfl")]
+position = Vector2(130, 750)
+
+[node name="CollisionShape2D" parent="TestLevel2/killplatform" index="0" unique_id=965132771]
+position = Vector2(157, 623)
+
+[node name="Enemy" parent="TestLevel2" unique_id=245163085 instance=ExtResource("3_ml2o2")]
+position = Vector2(848, 198)
+
+[node name="AnimationPlayer" parent="TestLevel2/Enemy" index="2" unique_id=1555272379]
+autoplay = &"enemy move"
+
+[node name="WinUI" parent="TestLevel2" unique_id=430512720 groups=["win_ui"] instance=ExtResource("4_2jbrd")]
+process_mode = 2
+script = ExtResource("5_hs3jm")
+
+[node name="Label" type="Label" parent="TestLevel2/WinUI" unique_id=358769173]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -140.0
+offset_right = -5.0
+offset_bottom = -140.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Level Complete"
+label_settings = SubResource("LabelSettings_2srqq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="TestLevel2/WinUI" unique_id=1960100623]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -68.0
+offset_right = 96.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Replay"
+
+[node name="Button2" type="Button" parent="TestLevel2/WinUI" unique_id=31777463]
+process_mode = 2
+anchors_preset = -1
+anchor_right = 0.016
+anchor_bottom = 0.011000001
+offset_left = 753.0
+offset_top = 306.0
+offset_right = 815.52
+offset_bottom = 372.08
+text = "next level"
+script = ExtResource("6_1kkqt")
+
+[node name="WinZone" parent="TestLevel2" unique_id=1137150801 instance=ExtResource("7_l8eot")]
+position = Vector2(1409, -56)
+scale = Vector2(10.279998, 1.6800003)
+
+[connection signal="pressed" from="TestLevel2/WinUI/Button2" to="TestLevel2/Player" method="_on_button_2_pressed"]
+[connection signal="pressed" from="TestLevel2/WinUI/Button2" to="TestLevel2/WinUI/Button2" method="_on_pressed"]
+
+[editable path="TestLevel2/Player"]
+[editable path="TestLevel2/killplatform"]
+[editable path="TestLevel2/Enemy"]
+[editable path="TestLevel2/WinUI"]
+[editable path="TestLevel2/WinZone"]

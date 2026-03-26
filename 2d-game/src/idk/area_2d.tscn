@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bfpwjbdet6ykx"]
+
+[ext_resource type="Script" uid="uid://drib2t4yha6hf" path="res://area_2d.gd" id="1_vd36c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vd36c"]
+
+[node name="WinZone" type="Area2D" unique_id=1137150801]
+script = ExtResource("1_vd36c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=619234411]
+shape = SubResource("RectangleShape2D_vd36c")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
